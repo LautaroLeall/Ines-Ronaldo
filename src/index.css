@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-burdeo-950: #2A0C12;
+    --color-tinta: #3A2A2D;
+    --overlay-foto: rgba(38, 12, 17, 0.58);
+  }
+
+  html {
+    background-color: var(--color-burdeo-950);
+    color: var(--color-tinta);
+    font-family: 'Montserrat', system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: #C6B7A2 #2A0C12;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-burdeo-950);
+    color: var(--color-tinta);
+    overflow-x: clip;
+  }
+
+  /* Scrollbar editorial en paleta Burdeo y Arena */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #2A0C12;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #E7D8C3 0%, #C6B7A2 55%, #6A2931 100%);
+    border-radius: 999px;
+    border: 2px solid #2A0C12;
+  }
+
+  /* Scrollbar delicado dentro de BottomSheet / SideDrawer */
+  .sheet-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #C6B7A2 #F3ECE2;
+  }
+
+  .sheet-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sheet-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sheet-scroll::-webkit-scrollbar-thumb {
+    background: rgba(106, 41, 49, 0.35);
+    border-radius: 999px;
+    border: 1px solid #F3ECE2;
+  }
+
+  .sheet-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(83, 27, 36, 0.6);
+  }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Regla mobile obligatoria: mínimo 16px para evitar auto-zoom en iOS Safari */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Utilidades 3D para Sobre interactivo */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.envelope-flap-3d {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+.envelope-flap-back {
+  transform: rotateX(180deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Textura sutil de papel editorial marfil/champagne */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(83, 27, 36, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(198, 183, 162, 0.08) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Animaciones GPU-safe (solo transform y opacity) */
+@keyframes sealHalo {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: scale(1.18);
+    opacity: 0.14;
+  }
+}
+
+@keyframes sealSheen {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes eqBar {
+
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.6;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translate3d(18px, -105vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -6vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.78;
+  }
+
+  50% {
+    transform: translate3d(26px, 52vh, 0) rotate(175deg) scale(1);
+    opacity: 0.68;
+  }
+
+  88% {
+    opacity: 0.52;
+  }
+
+  100% {
+    transform: translate3d(-16px, 108vh, 0) rotate(350deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleFade {
+
+  0%,
+  100% {
+    transform: scale(0.45) rotate(0deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.1) rotate(45deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes ambientBreathe {
+
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.12) translate3d(8px, -10px, 0);
+    opacity: 0.9;
+  }
+}
+
+.particle-rise {
+  animation-name: particleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.petal-fall {
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.sparkle-fade {
+  animation-name: sparkleFade;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-breathe {
+  animation: ambientBreathe 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-breathe-slow {
+  animation: ambientBreathe 13s ease-in-out infinite reverse;
+  will-change: transform, opacity;
+}
+
+/* Paginación personalizada de Swiper Coverflow en paleta Burdeo y Arena */
+.polaroid-swiper .swiper-pagination {
+  bottom: 4px !important;
+}
+
+.polaroid-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #C6B7A2;
+  opacity: 0.7;
+  transition: transform 220ms ease, background-color 220ms ease, width 220ms ease;
+}
+
+.polaroid-swiper .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 999px;
+  background: #531B24;
+  opacity: 1;
+}
+
+.animate-seal-halo {
+  animation: sealHalo 2.6s ease-in-out infinite;
+}
+
+.animate-seal-sheen {
+  animation: sealSheen 8s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  transform: scaleY(0.32);
+  transition: transform 220ms ease;
+}
+
+.is-playing .eq-bar {
+  animation: eqBar 0.85s ease-in-out infinite;
+}
+
+.is-playing .eq-bar:nth-child(2) {
+  animation-delay: 0.18s;
+  animation-duration: 0.72s;
+}
+
+.is-playing .eq-bar:nth-child(3) {
+  animation-delay: 0.34s;
+  animation-duration: 0.94s;
+}
+
+.is-playing .eq-bar:nth-child(4) {
+  animation-delay: 0.1s;
+  animation-duration: 0.78s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-seal-halo,
+  .animate-seal-sheen,
+  .animate-gentle-float,
+  .particle-rise,
+  .petal-fall,
+  .sparkle-fade,
+  .ambient-breathe,
+  .ambient-breathe-slow,
+  .is-playing .eq-bar {
+    animation: none;
+  }
+}
